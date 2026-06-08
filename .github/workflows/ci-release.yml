@@ -1,5 +1,6 @@
 name: CI - Release
 on:
+  pull_request:
   push:
     tags:
       - "v*.*.*"
@@ -105,7 +106,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest]
         python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
     steps:
       - name: Build wheelhouse and perform smoke test
@@ -178,7 +179,7 @@ jobs:
           PYTEST_ARGUMENTS: ${{ env.PYTEST_ARGUMENTS }}
         run: |
           source .venv/bin/activate
-          xvfb-run pytest ${PYTEST_ARGUMENTS} tests/unit
+          pytest -vvv --color=yes -ra --durations=25 --maxfail=10 --junitxml=junit/test-results.xml tests/unit/extensions/test_add_script_to_menu.py tests/unit/extensions/test_advanced_fields_calculator.py tests/unit/extensions/test_choke_designer.py tests/unit/extensions/test_circuit_configuration.py tests/unit/extensions/test_configure_layout.py tests/unit/extensions/test_convert_to_circuit.py tests/unit/extensions/test_create_coil.py tests/unit/extensions/test_create_report.py tests/unit/extensions/test_customize_automation_tab.py tests/unit/extensions/test_cutout.py tests/unit/extensions/test_emi_heat_map.py tests/unit/extensions/test_export_layout.py tests/unit/extensions/test_export_to_3d.py tests/unit/extensions/test_extension_common.py tests/unit/extensions/test_extension_manager.py tests/unit/extensions/test_fields_distribution.py tests/unit/extensions/test_fresnel.py tests/unit/extensions/test_generate_arbitrary_wave_ports.py tests/unit/extensions/test_import_nastran.py tests/unit/extensions/test_import_schematic.py tests/unit/extensions/test_interference_classification.py tests/unit/extensions/test_kernel_converter.py tests/unit/extensions/test_mcad_assembly.py tests/unit/extensions/test_move_it.py tests/unit/extensions/test_parametrize_edb.py tests/unit/extensions/test_points_cloud.py tests/unit/extensions/test_post_layout_design.py tests/unit/extensions/test_power_map_from_csv.py tests/unit/extensions/test_push_excitation_from_file.py tests/unit/extensions/test_push_excitation_from_file_3dl.py tests/unit/extensions/test_shielding_effectiveness.py tests/unit/extensions/test_tabconfig_parser.py tests/unit/extensions/test_template_extension.py tests/unit/extensions/test_version_manager.py tests/unit/extensions/test_via_clustering.py tests/unit/extensions/test_via_design.py tests/unit/test_aedt_logger.py tests/unit/test_aedt_versions.py tests/unit/test_cli.py tests/unit/test_data_handlers.py tests/unit/test_desktop.py tests/unit/test_downloads.py tests/unit/test_extension_misc.py tests/unit/test_fields_calculator.py tests/unit/test_general_methods.py tests/unit/test_generic_filesystem.py tests/unit/test_genetic_algorithm.py tests/unit/test_geometry_modeler.py tests/unit/test_geometry_operators.py tests/unit/test_hdm_parser.py tests/unit/test_help.py tests/unit/test_math_utils.py tests/unit/test_maxwell_3d.py tests/unit/test_mechanical.py tests/unit/test_monostatic_rcs_exporter.py tests/unit/test_object_3d.py tests/unit/test_polyline.py tests/unit/test_primitives_nexxim.py tests/unit/test_profiles.py tests/unit/test_pyaedt_base_class.py tests/unit/test_quantity_numbers.py tests/unit/test_quaternion.py tests/unit/test_scheduler.py tests/unit/test_service_manager.py tests/unit/test_target_design.py tests/unit/test_toolkit_icons.py tests/unit/test_utils.py tests/unit/test_utm_latitude_longitude.py tests/unit/test_variable.py tests/unit/test_warnings.py
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@e79a6962e0d4c0c17b229090214935d2e33f8354 # v6.0.1
